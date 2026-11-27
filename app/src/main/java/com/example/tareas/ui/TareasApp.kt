@@ -73,7 +73,14 @@ fun TareasApp() {
         ) { innerPadding ->
             NavHost(navController, startDestination = TareasScreens.Listado.name) {
                 composable(route = TareasScreens.Listado.name) {
-                    ListadoScreen(modifier = Modifier.padding(innerPadding))
+                    ListadoScreen(
+                        modifier = Modifier.padding(innerPadding),
+                        onTareaClick = {
+                            navController.navigate(
+                                TareasScreens.Detalle
+                            )
+                        }
+                    )
                 }
             }
         }

@@ -1,5 +1,6 @@
 package com.example.tareas.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 @Composable
 fun ListadoScreen(
     modifier: Modifier = Modifier,
+    onTareaClick: (Int) -> Unit,
     listadoViewModel: ListadoViewModel = viewModel()
 ){
     val uiState by listadoViewModel.uiState.collectAsState()
@@ -52,6 +54,9 @@ fun ListadoScreen(
                 key = { tarea -> tarea.id }
             ){ todo ->
                 Card(modifier = Modifier
+                    .clickable(onClick = {
+                        onTareaClick(todo.id)
+                    })
                     .fillMaxWidth()
                     .padding(5.dp)) {
                     Row(modifier = Modifier.padding(5.dp)) {
