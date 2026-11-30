@@ -1,4 +1,4 @@
-package com.example.tareas.data
+package com.example.tareas.data.remote
 
 import retrofit2.http.GET
 import retrofit2.http.Path

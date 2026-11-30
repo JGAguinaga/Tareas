@@ -13,11 +13,14 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.tareas.ui.icons.arrow_back
+import com.example.tareas.ui.screens.DetalleScreen
 import com.example.tareas.ui.screens.ListadoScreen
 import com.example.tareas.ui.theme.TareasTheme
 
@@ -58,7 +61,11 @@ fun TareasAppBar(
 fun TareasApp() {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
-    val currentScreen = TareasScreens.valueOf(backStackEntry?.destination?.route ?: TareasScreens.Listado.name)
+    val currentRoute = backStackEntry?.destination?.route
+    val currentScreen = when {
+        currentRoute?.startsWith(TareasScreens.Detalle.name) == true -> TareasScreens.Detalle
+        else -> TareasScreens.Listado
+    }
 
     TareasTheme {
         Scaffold(
@@ -75,11 +82,19 @@ fun TareasApp() {
                 composable(route = TareasScreens.Listado.name) {
                     ListadoScreen(
                         modifier = Modifier.padding(innerPadding),
-                        onTareaClick = {
-                            navController.navigate(
-                                TareasScreens.Detalle
-                            )
+                        onTareaClick = { id ->
+                            navController.navigate("${TareasScreens.Detalle.name}/$id")
                         }
+                    )
+                }
+                composable(
+                    route = "${TareasScreens.Detalle.name}/{id}",
+                    arguments = listOf(navArgument("id") { type = NavType.IntType })
+                ) { backStackEntry ->
+                    val id = backStackEntry.arguments?.getInt("id") ?: 0
+                    DetalleScreen(
+                        id = id,
+                        modifier = Modifier.padding(innerPadding)
                     )
                 }
             }

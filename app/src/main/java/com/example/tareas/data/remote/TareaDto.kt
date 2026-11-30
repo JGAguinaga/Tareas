@@ -1,4 +1,4 @@
-package com.example.tareas.data
+package com.example.tareas.data.remote
 
 import kotlinx.serialization.Serializable
 
