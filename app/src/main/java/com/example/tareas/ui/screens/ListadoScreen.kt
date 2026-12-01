@@ -20,14 +20,16 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.viewModelFactory
 
 @Composable
 fun ListadoScreen(
     modifier: Modifier = Modifier,
     onTareaClick: (Int) -> Unit,
-    listadoViewModel: ListadoViewModel = viewModel()
+    listadoViewModel: ListadoViewModel = viewModel(factory = ListadoViewModelFactory(context = LocalContext.current))
 ){
     val uiState by listadoViewModel.uiState.collectAsState()
 
